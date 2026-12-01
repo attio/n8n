@@ -5,6 +5,8 @@ import {
 	getActivityAttributes,
 	searchLinkedRecords,
 } from './resources/activity/loadOptions';
+import { fileDescription } from './resources/file';
+import { searchFileRecords } from './resources/file/loadOptions';
 import { listEntryDescription } from './resources/listEntry';
 import { getListEntryAttributes, searchListParentRecords } from './resources/listEntry/loadOptions';
 import { noteDescription } from './resources/note';
@@ -59,6 +61,10 @@ export class Attio implements INodeType {
 						value: 'activity',
 					},
 					{
+						name: 'File',
+						value: 'file',
+					},
+					{
 						name: 'List Entry',
 						value: 'listEntry',
 					},
@@ -78,6 +84,7 @@ export class Attio implements INodeType {
 				default: 'task',
 			},
 			...activityDescription,
+			...fileDescription,
 			...listEntryDescription,
 			...noteDescription,
 			...recordDescription,
@@ -94,6 +101,7 @@ export class Attio implements INodeType {
 			getQuerySortFields,
 		},
 		listSearch: {
+			searchFileRecords,
 			searchLinkedRecords,
 			searchListParentRecords,
 		},

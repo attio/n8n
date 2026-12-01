@@ -41,6 +41,7 @@ Refer to the [n8n community nodes installation guide](https://docs.n8n.io/integr
 | Resource | Operations |
 | --- | --- |
 | Activity | Create |
+| File | Connect Folder |
 | List Entry | Create, Create or Update, Delete, Get, Get Many, Update |
 | Note | Create, Delete, Get, Get Many, Update |
 | Record | Create, Create or Update, Delete, Get, Get Many, Update |
@@ -82,6 +83,7 @@ Grant the Attio access token the scopes for what your workflows use:
 | Notes | `note:read-write`, `object_configuration:read`, `record_permission:read` |
 | Tasks | `task:read-write`, `object_configuration:read`, `record_permission:read`, `user_management:read` |
 | Activities | `activity_record:read-write`, `activity_configuration:read`, `object_configuration:read`, `record_permission:read` |
+| Files | `file:read-write`, `object_configuration:read`, `record_permission:read` |
 | List entry events | `list_entry:read`, `list_configuration:read`, plus `record_permission:read` and `object_configuration:read` to include the parent record |
 | Call Recording Created | `meeting:read`, `call_recording:read`, plus `record_permission:read` to include the meeting |
 | Activity Created | `activity_configuration:read`, `activity_record:read` |
