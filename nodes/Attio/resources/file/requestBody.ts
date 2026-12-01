@@ -17,8 +17,6 @@ export async function buildConnectFolderBody(
 		);
 	}
 
-	// Attio doesn't check the folder exists when an access token connects it, so an empty ID
-	// would leave a broken folder on the record
 	const folderId = (this.getNodeParameter('folderId') as string).trim();
 	if (!folderId) {
 		throw invalidValueError.call(
@@ -31,7 +29,6 @@ export async function buildConnectFolderBody(
 
 	const storageProvider = this.getNodeParameter('storageProvider') as string;
 
-	// Unlike most Attio endpoints, this one takes its fields without a `data` wrapper
 	const body: IDataObject = {
 		object: this.getNodeParameter('object') as string,
 		record_id: recordId,
@@ -40,7 +37,6 @@ export async function buildConnectFolderBody(
 		external_provider_file_id: folderId,
 	};
 
-	// Attio requires a drive ID for OneDrive and rejects one for other providers
 	if (storageProvider === 'microsoft-onedrive') {
 		const driveId = (this.getNodeParameter('driveId') as string).trim();
 		if (!driveId) {
