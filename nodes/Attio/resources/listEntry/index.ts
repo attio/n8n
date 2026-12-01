@@ -5,7 +5,7 @@ import { offsetPagination, returnAllFields } from '../../shared/pagination';
 import { buildQueryBody } from '../../shared/query';
 import { queryProperties } from '../../shared/queryProperties';
 import { addParentRecords } from './parentRecords';
-import { buildListEntryBody, validateEntryId } from './requestBody';
+import { buildListEntryBody, buildListEntryUpdateBody, validateEntryId } from './requestBody';
 
 const entriesUrl = '=/lists/{{ encodeURIComponent($parameter.list) }}/entries';
 
@@ -118,6 +118,24 @@ export const listEntryDescription: INodeProperties[] = [
 					},
 				},
 			},
+			{
+				name: 'Update',
+				value: 'update',
+				description: 'Update the values of a list entry',
+				action: 'Update a list entry',
+				// No method here, as the "Multi-Select Write Mode" option sets PATCH or PUT
+				routing: {
+					request: {
+						url: entryUrl,
+					},
+					send: {
+						preSend: [buildListEntryUpdateBody],
+					},
+					output: {
+						postReceive: [unwrapResponse],
+					},
+				},
+			},
 		],
 		default: 'create',
 	},
@@ -192,7 +210,44 @@ export const listEntryDescription: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['listEntry'],
-				operation: ['delete', 'get'],
+				operation: ['delete', 'get', 'update'],
+			},
+		},
+	},
+	{
+		displayName: 'Multi-Select Write Mode',
+		name: 'multiselectMode',
+		type: 'options',
+		noDataExpression: true,
+		default: 'append',
+		description:
+			"Whether values for multi-select attributes are added to the entry's existing values or replace them. Single-value attributes are always replaced.",
+		options: [
+			{
+				name: 'Append',
+				value: 'append',
+				description: "Add the values to the entry's existing ones",
+				routing: {
+					request: {
+						method: 'PATCH',
+					},
+				},
+			},
+			{
+				name: 'Overwrite',
+				value: 'overwrite',
+				description: "Replace the entry's existing values",
+				routing: {
+					request: {
+						method: 'PUT',
+					},
+				},
+			},
+		],
+		displayOptions: {
+			show: {
+				resource: ['listEntry'],
+				operation: ['update'],
 			},
 		},
 	},
@@ -206,7 +261,7 @@ export const listEntryDescription: INodeProperties[] = [
 			value: null,
 		},
 		description:
-			"Values to set on the entry, keyed by the list's attributes. These belong to the entry, not the parent record. Multi-value attributes take an array, and Create or Update replaces their existing values.",
+			"Values to set on the entry, keyed by the list's attributes. These belong to the entry, not the parent record. Multi-value attributes take an array. Create or Update replaces their existing values, and Update adds to or replaces them, as set by Multi-Select Write Mode.",
 		typeOptions: {
 			loadOptionsDependsOn: ['list', 'operation'],
 			resourceMapper: {
@@ -225,7 +280,7 @@ export const listEntryDescription: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['listEntry'],
-				operation: ['create', 'upsert'],
+				operation: ['create', 'upsert', 'update'],
 			},
 			// Otherwise the mapper loads attributes before a list is chosen
 			hide: {
