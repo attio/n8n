@@ -41,7 +41,7 @@ Refer to the [n8n community nodes installation guide](https://docs.n8n.io/integr
 | Resource | Operations |
 | --- | --- |
 | Activity | Create |
-| List Entry | Create, Create or Update, Delete, Get, Get Many |
+| List Entry | Create, Create or Update, Delete, Get, Get Many, Update |
 | Note | Create, Delete, Get, Get Many, Update |
 | Record | Create, Create or Update, Delete, Get, Get Many, Update |
 | Task | Create, Delete, Get, Get Many, Update |

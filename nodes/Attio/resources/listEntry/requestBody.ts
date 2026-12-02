@@ -1,4 +1,9 @@
-import type { IExecuteSingleFunctions, IHttpRequestOptions } from 'n8n-workflow';
+import {
+	NodeOperationError,
+	type IExecuteSingleFunctions,
+	type IHttpRequestOptions,
+	type ResourceMapperValue,
+} from 'n8n-workflow';
 import { getListParentObject } from '../../shared/lists';
 import { invalidValueError, isUuid } from '../../shared/validation';
 import { buildAttributeValues } from '../record/attributes';
@@ -33,6 +38,30 @@ export async function buildListEntryBody(
 			entry_values: entryValues,
 		},
 	};
+
+	return requestOptions;
+}
+
+export async function buildListEntryUpdateBody(
+	this: IExecuteSingleFunctions,
+	requestOptions: IHttpRequestOptions,
+): Promise<IHttpRequestOptions> {
+	await validateEntryId.call(this, requestOptions);
+
+	const entryValues = buildAttributeValues.call(this, 'entryValues');
+
+	if (Object.keys(entryValues).length === 0) {
+		const mapper = this.getNodeParameter('entryValues') as ResourceMapperValue;
+		throw new NodeOperationError(this.getNode(), 'No attribute values to write', {
+			description:
+				mapper.mappingMode === 'autoMapInputData'
+					? "None of the input item's fields match an attribute slug on this list"
+					: 'Add at least one attribute under "Entry Attributes"',
+			itemIndex: this.getItemIndex(),
+		});
+	}
+
+	requestOptions.body = { data: { entry_values: entryValues } };
 
 	return requestOptions;
 }
