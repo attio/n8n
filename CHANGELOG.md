@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 - 2026-12-02
+
+- Add an Update operation to List Entry, with a Multi-Select Write Mode option to add to or replace multi-select values.
+- Add a File resource with a Connect Folder operation, which links a storage location to a record.
+
 ## 0.1.1 - 2026-11-17
 
 - Restructure the README, which npm shows on the package page.
