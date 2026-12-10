@@ -5,6 +5,7 @@ import { offsetPagination, returnAllFields } from '../../shared/pagination';
 import { buildQueryBody } from '../../shared/query';
 import { queryProperties } from '../../shared/queryProperties';
 import { buildRecordUpsertRequest, buildRecordValuesBody } from './attributes';
+import { buildRecordSearchBody } from './search';
 
 const recordsUrl = '=/objects/{{ encodeURIComponent($parameter.object) }}/records';
 
@@ -169,6 +170,24 @@ export const recordDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Search',
+				value: 'search',
+				description: 'Search for records across one or more objects',
+				action: 'Search records',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/objects/records/search',
+					},
+					send: {
+						preSend: [buildRecordSearchBody],
+					},
+					output: {
+						postReceive: [unwrapResponse],
+					},
+				},
+			},
+			{
 				name: 'Update',
 				value: 'update',
 				description: 'Update a record',
@@ -201,6 +220,10 @@ export const recordDescription: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['record'],
+			},
+			// Search takes several objects
+			hide: {
+				operation: ['search'],
 			},
 		},
 	},
@@ -259,4 +282,96 @@ export const recordDescription: INodeProperties[] = [
 	attributesMapper('upsert', ['upsert']),
 	...returnAllFields('record'),
 	...queryProperties('record'),
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'e.g. Acme',
+		description:
+			'Text to search for. Matches names, domains, email addresses, phone numbers and social handles on people and companies, and the label of records on other objects. Recent changes can take a moment to show up, so use Get Many when results must be up to date.',
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['search'],
+			},
+		},
+	},
+	{
+		displayName: 'Object Names or IDs',
+		name: 'objects',
+		type: 'multiOptions',
+		typeOptions: objectOptions,
+		required: true,
+		default: [],
+		description:
+			'Objects to search, such as people and companies. Choose from the list, or specify object slugs or IDs using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['search'],
+			},
+		},
+	},
+	{
+		displayName: 'Limit',
+		// Not named limit, as the linter requires a default of 50 for that name
+		name: 'searchLimit',
+		type: 'number',
+		typeOptions: {
+			minValue: 1,
+			// Attio's search endpoint returns at most 25 results and has no paging
+			maxValue: 25,
+		},
+		default: 25,
+		description: 'Max number of results to return',
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['search'],
+			},
+		},
+	},
+	{
+		displayName: 'Search As',
+		name: 'searchAs',
+		type: 'options',
+		noDataExpression: true,
+		default: 'workspace',
+		options: [
+			{
+				name: 'Workspace',
+				value: 'workspace',
+				description: 'Return every matching record',
+			},
+			{
+				name: 'Workspace Member',
+				value: 'workspaceMember',
+				description: 'Only return the records a workspace member can see',
+			},
+		],
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['search'],
+			},
+		},
+	},
+	{
+		displayName: 'Workspace Member',
+		name: 'workspaceMember',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'e.g. jane@acme.com',
+		description: 'ID or email address of the workspace member to search as',
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['search'],
+				searchAs: ['workspaceMember'],
+			},
+		},
+	},
 ];
