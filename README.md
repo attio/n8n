@@ -8,6 +8,7 @@ This is an n8n community node package. It lets you use [Attio](https://attio.com
 [Operations](#operations)
 [Credentials](#credentials)
 [Example workflow](#example-workflow)
+[Migrating from a community node](#migrating-from-a-community-node)
 [Compatibility](#compatibility)
 [Development](#development)
 [Support](#support)
@@ -112,6 +113,33 @@ Refer to the [Attio authentication guide](https://docs.attio.com/rest-api/guides
 [`examples/follow-up-with-new-people.json`](examples/follow-up-with-new-people.json) creates a task to follow up with each new person in Attio, due in two days and linked to their record. It uses only the Attio Trigger and Attio nodes.
 
 To try it, import the file with **Import from File** in n8n's workflow menu, then follow the setup steps in the note on the canvas.
+
+## Migrating from a community node
+
+Workflows built with a community Attio node aren't converted automatically. Replace each of its Attio nodes with this package's Attio node:
+
+1. Note the resource, operation and field values of each Attio node in the workflow.
+2. Uninstall the community package, then install `@attio/n8n-nodes-attio`. Don't keep both installed.
+3. Open your **Attio API** credential, or create a new one, and paste the access token into **Access Token**. The token saved in the old **API Token** field isn't carried over.
+4. Add an Attio node for each one you noted, with the same resource and operation, and set its fields using the table below.
+
+Operations and fields that aren't listed are the same in both nodes.
+
+| Resource | Operation | What changed |
+| --- | --- | --- |
+| Record | Create, Create or Update, Update | **Values**, a JSON object, is now **Attributes**. Choose each attribute and set its value, or map them automatically from input fields named after attribute slugs. Names take a full name, such as `Jane Doe`, and select and status attributes take the option's title. Empty values are skipped. |
+| Record | Create or Update | **Matching Attribute** is now **Attribute to Match On**, chosen from the object's unique attributes. |
+| Record | Update | **Multiselect Mode** is now **Multi-Select Write Mode**, with the same options. |
+| Record | Get Many | For a JSON filter, set **Filter** to **JSON** and paste it into **Filter (JSON)**. For a saved view, set **Filter** to **Saved View**, where **Filter View ID** is now **View ID**. **Sort** attributes are chosen from a list. **Offset** is not available. |
+| Record | Search | **Request As** is now **Search As**. To search as a workspace member, choose **Workspace Member** and enter their ID or email address. |
+| Record | List Entries | Now **Get List Entries**. It returns up to 50 entries unless you raise **Limit** or turn on **Return All**. |
+| Record | List Attribute Values | Now **Get Attribute Values**, with the attribute chosen from a list. It returns up to 50 values unless you raise **Limit** or turn on **Return All**. |
+| Note | Create | **Format** moved into **Additional Fields**. |
+| Note | Get Many | **Parent Object** and **Parent Record ID** moved into **Filters**. |
+| Task | Create | **Deadline At**, now **Deadline**, **Is Completed**, **Linked Records** and **Assignees** moved into **Additional Fields**. |
+| Task | Update | **Deadline At** is now **Deadline**. **Linked Records** and **Assignees** moved into **Update Fields**. |
+| Task | Create, Update, Get Many | Assignees are chosen from a list of workspace members, rather than entered as an email address or member ID. An expression can still give either. |
+| Record, Note, Task | Delete | The output is `{ "deleted": true }`, without the `success` field or the deleted item's ID. |
 
 ## Compatibility
 
