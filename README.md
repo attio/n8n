@@ -8,7 +8,7 @@ This is an n8n community node package. It lets you use [Attio](https://attio.com
 [Operations](#operations)
 [Credentials](#credentials)
 [Example workflow](#example-workflow)
-[Migrating from a community node](#migrating-from-a-community-node)
+[Migrating from @nodrel-dev/n8n-nodes-attio](#migrating-from-nodrel-devn8n-nodes-attio)
 [Compatibility](#compatibility)
 [Development](#development)
 [Support](#support)
@@ -114,12 +114,12 @@ Refer to the [Attio authentication guide](https://docs.attio.com/rest-api/guides
 
 To try it, import the file with **Import from File** in n8n's workflow menu, then follow the setup steps in the note on the canvas.
 
-## Migrating from a community node
+## Migrating from @nodrel-dev/n8n-nodes-attio
 
-Workflows built with a community Attio node aren't converted automatically. Replace each of its Attio nodes with this package's Attio node:
+Workflows built with the `@nodrel-dev/n8n-nodes-attio` community node aren't converted automatically. Replace each of its Attio nodes with this package's Attio node:
 
 1. Note the resource, operation and field values of each Attio node in the workflow.
-2. Uninstall the community package, then install `@attio/n8n-nodes-attio`. Don't keep both installed.
+2. Uninstall `@nodrel-dev/n8n-nodes-attio`, then install `@attio/n8n-nodes-attio`. Don't keep both installed.
 3. Open your **Attio API** credential, or create a new one, and paste the access token into **Access Token**. The token saved in the old **API Token** field isn't carried over.
 4. Add an Attio node for each one you noted, with the same resource and operation, and set its fields using the table below.
 
