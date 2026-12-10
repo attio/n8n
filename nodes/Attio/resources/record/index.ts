@@ -15,7 +15,7 @@ const recordUrl =
 	'=/objects/{{ encodeURIComponent($parameter.object) }}/records/{{ encodeURIComponent($parameter.recordId) }}';
 
 // The operations that return a page of results at a time
-const paginatedOperations = ['getAll', 'getListEntries'];
+const paginatedOperations = ['getAll', 'getAttributeValues', 'getListEntries'];
 
 // Create or update needs its own mapper, as only the upsert mode asks for an attribute to match on
 function attributesMapper(mode: 'add' | 'upsert', operations: string[]): INodeProperties {
@@ -153,6 +153,23 @@ export const recordDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Get Attribute Values',
+				value: 'getAttributeValues',
+				description: 'Get the values of one attribute on a record, optionally with its past values',
+				action: 'Get attribute values of a record',
+				routing: {
+					request: {
+						method: 'GET',
+						url: `${recordUrl}/attributes/{{ encodeURIComponent($parameter.attribute) }}/values`,
+					},
+					// Attio doesn't document a maximum page size for this endpoint
+					...offsetPagination(100),
+					output: {
+						postReceive: [unwrapResponse],
+					},
+				},
+			},
+			{
 				name: 'Get List Entries',
 				value: 'getListEntries',
 				description: 'Get the list entries for a record, which show the lists it is in',
@@ -257,7 +274,46 @@ export const recordDescription: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['record'],
-				operation: ['delete', 'get', 'getListEntries', 'update'],
+				operation: ['delete', 'get', 'getAttributeValues', 'getListEntries', 'update'],
+			},
+		},
+	},
+	{
+		displayName: 'Attribute Name or ID',
+		name: 'attribute',
+		type: 'options',
+		typeOptions: {
+			loadOptionsMethod: 'getQueryAttributes',
+			loadOptionsDependsOn: ['object'],
+		},
+		required: true,
+		default: '',
+		description:
+			'Attribute to get the values of, by slug or ID. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['getAttributeValues'],
+			},
+		},
+	},
+	{
+		displayName: 'Show Historic',
+		name: 'showHistoric',
+		type: 'boolean',
+		default: false,
+		description:
+			"Whether to also return the attribute's past values, from oldest to newest. Attio doesn't keep these for enriched or communication intelligence attributes, and returns an error for them.",
+		displayOptions: {
+			show: {
+				resource: ['record'],
+				operation: ['getAttributeValues'],
+			},
+		},
+		routing: {
+			send: {
+				type: 'query',
+				property: 'show_historic',
 			},
 		},
 	},
