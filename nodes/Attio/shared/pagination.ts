@@ -27,7 +27,7 @@ export function offsetPagination(
 	};
 }
 
-export function returnAllFields(resource: string): INodeProperties[] {
+export function returnAllFields(resource: string, operations = ['getAll']): INodeProperties[] {
 	return [
 		{
 			displayName: 'Return All',
@@ -38,7 +38,7 @@ export function returnAllFields(resource: string): INodeProperties[] {
 			displayOptions: {
 				show: {
 					resource: [resource],
-					operation: ['getAll'],
+					operation: operations,
 				},
 			},
 		},
@@ -54,7 +54,7 @@ export function returnAllFields(resource: string): INodeProperties[] {
 			displayOptions: {
 				show: {
 					resource: [resource],
-					operation: ['getAll'],
+					operation: operations,
 					returnAll: [false],
 				},
 			},

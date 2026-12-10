@@ -14,6 +14,9 @@ const queryPagination = offsetPagination(500, 'body');
 const recordUrl =
 	'=/objects/{{ encodeURIComponent($parameter.object) }}/records/{{ encodeURIComponent($parameter.recordId) }}';
 
+// The operations that return a page of results at a time
+const paginatedOperations = ['getAll', 'getListEntries'];
+
 // Create or update needs its own mapper, as only the upsert mode asks for an attribute to match on
 function attributesMapper(mode: 'add' | 'upsert', operations: string[]): INodeProperties {
 	const resourceMapper: ResourceMapperTypeOptions = {
@@ -150,6 +153,22 @@ export const recordDescription: INodeProperties[] = [
 				},
 			},
 			{
+				name: 'Get List Entries',
+				value: 'getListEntries',
+				description: 'Get the entries a record has across every list, without their values',
+				action: 'Get list entries of a record',
+				routing: {
+					request: {
+						method: 'GET',
+						url: `${recordUrl}/entries`,
+					},
+					...offsetPagination(1000),
+					output: {
+						postReceive: [unwrapResponse],
+					},
+				},
+			},
+			{
 				name: 'Get Many',
 				value: 'getAll',
 				description: 'Get many records',
@@ -238,7 +257,7 @@ export const recordDescription: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['record'],
-				operation: ['delete', 'get', 'update'],
+				operation: ['delete', 'get', 'getListEntries', 'update'],
 			},
 		},
 	},
@@ -281,7 +300,7 @@ export const recordDescription: INodeProperties[] = [
 	},
 	attributesMapper('add', ['create', 'update']),
 	attributesMapper('upsert', ['upsert']),
-	...returnAllFields('record'),
+	...returnAllFields('record', paginatedOperations),
 	...queryProperties('record'),
 	{
 		displayName: 'Query',
