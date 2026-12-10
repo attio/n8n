@@ -172,7 +172,8 @@ export const recordDescription: INodeProperties[] = [
 			{
 				name: 'Search',
 				value: 'search',
-				description: 'Search for records across one or more objects',
+				description:
+					'Search for records across one or more objects. Returns a summary of each match, so use Get for the full record.',
 				action: 'Search records',
 				routing: {
 					request: {
@@ -288,7 +289,7 @@ export const recordDescription: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'e.g. Acme',
+		placeholder: 'e.g. Basepoint',
 		description:
 			'Text to search for. Matches names, domains, email addresses, phone numbers and social handles on people and companies, and the label of records on other objects. Recent changes can take a moment to show up, so use Get Many when results must be up to date.',
 		displayOptions: {
