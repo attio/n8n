@@ -18,7 +18,7 @@ type LinkedRecordsParameter = {
 	record?: Array<{ object: string; record: INodeParameterResourceLocator }>;
 };
 
-// A domain such as acme.com or app.acme.co.uk, without a protocol or path
+// A domain such as basepoint.com or app.basepoint.co.uk, without a protocol or path
 const domainPattern = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
 
 // Email addresses and domains use Attio's matching format, which links the record with that

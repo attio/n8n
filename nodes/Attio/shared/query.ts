@@ -495,7 +495,7 @@ function parseJsonFilter(this: IExecuteSingleFunctions): IDataObject {
 	const filter = typeof value === 'string' ? jsonParse<unknown>(value) : value;
 	if (!matches(dataObjectSchema, filter)) {
 		throw new NodeOperationError(this.getNode(), 'Invalid filter JSON', {
-			description: 'The filter must be a JSON object, like { "name": { "$contains": "Acme" } }',
+			description: 'The filter must be a JSON object, like { "name": { "$contains": "Basepoint" } }',
 			itemIndex: this.getItemIndex(),
 		});
 	}

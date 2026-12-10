@@ -97,7 +97,7 @@ function parseReferencesFieldSlug(id: string): string | undefined {
 		: undefined;
 }
 
-// Takes text like "jane@acme.com, acme.com", a JSON array, or an array from an input item.
+// Takes text like "jane@basepoint.com, basepoint.com", a JSON array, or an array from an input item.
 // Strings are sent as given, for Attio to match, and objects like
 // { "target_object": "deals", "target_record_id": "..." } are passed through
 function toRecordReferences(

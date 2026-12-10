@@ -17,7 +17,7 @@ const nouns: Record<QueryResource, string> = {
 const jsonFilterDefaults: Record<QueryResource, string> = {
 	listEntry:
 		'{\n  "path": [\n    ["candidates", "parent_record"],\n    ["people", "email_addresses"]\n  ],\n  "constraints": {\n    "email_domain": "apple.com"\n  }\n}',
-	record: '{\n  "name": {\n    "$contains": "Acme"\n  }\n}',
+	record: '{\n  "name": {\n    "$contains": "Basepoint"\n  }\n}',
 };
 
 // The filter and sort fields of a Get Many operation, which buildQueryBody turns into a query
