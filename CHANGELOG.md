@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-10
+
+- Add a Search operation to Record, which searches one or more objects by text, as the workspace or as a workspace member.
+- Add a Get List Entries operation to Record, which returns the entries a record has across every list.
+- Add a Get Attribute Values operation to Record, which returns the values of one attribute on a record, with its past values when Show Historic is on.
+- Add a README section on moving workflows over from the `@nodrel-dev/n8n-nodes-attio` community node.
+- Use Basepoint in place of Acme in examples, including the default JSON filter for Record → Get Many.
+
 ## 0.2.0 - 2026-12-02
 
 - Add an Update operation to List Entry, with a Multi-Select Write Mode option to add to or replace multi-select values.
