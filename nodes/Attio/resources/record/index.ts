@@ -155,7 +155,7 @@ export const recordDescription: INodeProperties[] = [
 			{
 				name: 'Get List Entries',
 				value: 'getListEntries',
-				description: 'Get the entries a record has across every list, without their values',
+				description: 'Get the list entries for a record, which show the lists it is in',
 				action: 'Get list entries of a record',
 				routing: {
 					request: {
