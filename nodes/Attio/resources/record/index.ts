@@ -162,8 +162,7 @@ export const recordDescription: INodeProperties[] = [
 						method: 'GET',
 						url: `${recordUrl}/attributes/{{ encodeURIComponent($parameter.attribute) }}/values`,
 					},
-					// Attio doesn't document a maximum page size for this endpoint
-					...offsetPagination(100),
+					...offsetPagination(1000),
 					output: {
 						postReceive: [unwrapResponse],
 					},
