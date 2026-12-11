@@ -119,7 +119,7 @@ To try it, import the file with **Import from File** in n8n's workflow menu, the
 Workflows built with the `@nodrel-dev/n8n-nodes-attio` community node aren't converted automatically. Replace each of its Attio nodes with this package's Attio node:
 
 1. Note the resource, operation and field values of each Attio node in the workflow.
-2. Uninstall `@nodrel-dev/n8n-nodes-attio`, then install `@attio/n8n-nodes-attio`. Don't keep both installed.
+2. Uninstall `@nodrel-dev/n8n-nodes-attio`, then install `@attio/n8n-nodes-attio`. Do not keep both installed.
 3. Open your **Attio API** credential, or create a new one, and paste the access token into **Access Token**. The token saved in the old **API Token** field isn't carried over.
 4. Add an Attio node for each one you noted, with the same resource and operation, and set its fields using the table below.
 
