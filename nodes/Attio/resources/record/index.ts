@@ -40,7 +40,7 @@ function attributesMapper(mode: 'add' | 'upsert', operations: string[]): INodePr
 				'A unique attribute, such as an email address or domain. A record with the same value is updated, otherwise a new record is created.',
 			// The editor can't add a hint to a single attribute, so this covers the
 			// multi-value ones that are usually matched on
-			hint: 'Email addresses, domains and other multi-value attributes take an array, like ["jane@acme.com"]',
+			hint: 'Email addresses, domains and other multi-value attributes take an array, like ["jane@basepoint.com"]',
 		};
 	}
 
@@ -439,7 +439,7 @@ export const recordDescription: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'e.g. jane@acme.com',
+		placeholder: 'e.g. jane@basepoint.com',
 		description: 'ID or email address of the workspace member to search as',
 		displayOptions: {
 			show: {
