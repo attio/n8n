@@ -44,7 +44,7 @@ Refer to the [n8n community nodes installation guide](https://docs.n8n.io/integr
 | File | Connect Folder |
 | List Entry | Create, Create or Update, Delete, Get, Get Many, Update |
 | Note | Create, Delete, Get, Get Many, Update |
-| Record | Create, Create or Update, Delete, Get, Get List Entries, Get Many, Search, Update |
+| Record | Create, Create or Update, Delete, Get, Get Attribute Values, Get List Entries, Get Many, Search, Update |
 | Task | Create, Delete, Get, Get Many, Update |
 
 - **Attributes** load from the chosen object, list or activity, or can be mapped automatically from input fields named after attribute slugs.
