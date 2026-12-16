@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-12-16
+
+- Move the Attio Trigger's optional fields (Attribute, Include Parent Record, Include List Entries, Include Linked Records and Members and Include Meeting) into Options. **Breaking for workflows that set any of them:** set them again under Options after updating.
+- Move Include Parent Record on List Entry → Get Many into Options. **Breaking for workflows that turned it off:** turn it off again under Options after updating.
+- Replace the Execute Once notice on Activity → Create with a hint on Linked Records (JSON).
+
 ## 0.3.0 - 2026-12-10
 
 - Add a Search operation to Record, which searches one or more objects by text, as the workspace or as a workspace member.
