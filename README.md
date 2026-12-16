@@ -53,6 +53,7 @@ Refer to the [n8n community nodes installation guide](https://docs.n8n.io/integr
 - **Update** adds values to a record's multi-value attributes. Set **Multi-Select Write Mode** to **Overwrite** to replace them.
 - **Get Many** on records and list entries filters by conditions, an Attio [filter object](https://docs.attio.com/rest-api/guides/filtering-and-sorting) or a saved view, and sorts by one or more attributes. List entries can also filter and sort by their parent record, and include it as `parent_record`.
 - **Activities** need a timestamp and at least one linked record, given by ID, by search, or by a person's email address or a company's domain. Activities are in early access and must be enabled for the workspace.
+- **Create** on activities logs one activity for each input item. To log one activity linked to the records from every input item, set **Linked Records** to **JSON**, turn on **Execute Once** in the node's settings, and use an expression like `{{ $input.all().flatMap(item => item.json.values.email_addresses.map(email => email.email_address)) }}`.
 - Attio's API doesn't allow task content to be edited, or notes to be moved to another record.
 
 ### Attio Trigger

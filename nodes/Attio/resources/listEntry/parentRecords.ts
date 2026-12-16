@@ -12,7 +12,7 @@ export async function addParentRecords(
 	this: IExecuteSingleFunctions,
 	items: INodeExecutionData[],
 ): Promise<INodeExecutionData[]> {
-	if (!this.getNodeParameter('includeParentRecord', true)) return items;
+	if (!this.getNodeParameter('options.includeParentRecord', true)) return items;
 
 	// Legacy lists can have entries from more than one object
 	const idsByObject = new Map<string, Set<string>>();
