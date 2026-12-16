@@ -78,9 +78,11 @@ function getScope(
 }
 
 function getAttribute(context: IHookFunctions | IWebhookFunctions, eventType: EventType) {
-	if (eventType === 'record.updated') return context.getNodeParameter('attribute', '') as string;
+	if (eventType === 'record.updated') {
+		return context.getNodeParameter('options.attribute', '') as string;
+	}
 	if (eventType === 'list-entry.updated') {
-		return context.getNodeParameter('listAttribute', '') as string;
+		return context.getNodeParameter('options.listAttribute', '') as string;
 	}
 	return '';
 }
@@ -249,26 +251,6 @@ export class AttioTrigger implements INodeType {
 				},
 			},
 			{
-				displayName: 'Attribute Name or ID',
-				name: 'attribute',
-				type: 'options',
-				default: '',
-				description:
-					'Only trigger when this attribute is updated. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-				typeOptions: {
-					loadOptionsMethod: 'getTriggerAttributes',
-					loadOptionsDependsOn: ['object'],
-				},
-				displayOptions: {
-					show: {
-						event: ['record.updated'],
-					},
-					hide: {
-						object: [''],
-					},
-				},
-			},
-			{
 				displayName: 'List Name or ID',
 				name: 'list',
 				type: 'options',
@@ -286,76 +268,118 @@ export class AttioTrigger implements INodeType {
 				},
 			},
 			{
-				displayName: 'Attribute Name or ID',
-				name: 'listAttribute',
-				type: 'options',
-				default: '',
-				description:
-					'Only trigger when this list attribute is updated. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
-				typeOptions: {
-					loadOptionsMethod: 'getTriggerListAttributes',
-					loadOptionsDependsOn: ['list'],
-				},
+				displayName: 'Options',
+				name: 'options',
+				type: 'collection',
+				placeholder: 'Add Option',
+				default: {},
 				displayOptions: {
 					show: {
-						event: ['list-entry.updated'],
-					},
-					hide: {
-						list: [''],
-					},
-				},
-			},
-			{
-				displayName: 'Include Parent Record',
-				name: 'includeParentRecord',
-				type: 'boolean',
-				default: true,
-				description:
-					"Whether to add the entry's parent record, with its attribute values, as <code>parent_record</code>. Costs an extra request per entry.",
-				displayOptions: {
-					show: {
-						event: ['list-entry.created', 'list-entry.deleted', 'list-entry.updated'],
+						event: [
+							'call-recording.created',
+							'list-entry.created',
+							'list-entry.deleted',
+							'list-entry.updated',
+							'record.created',
+							'record.updated',
+							'task.created',
+						],
 					},
 				},
-			},
-			{
-				displayName: 'Include List Entries',
-				name: 'includeListEntries',
-				type: 'boolean',
-				default: false,
-				description:
-					"Whether to add the record's entries across all lists, with each entry's list and ID but not its values. Costs an extra request per record.",
-				displayOptions: {
-					show: {
-						event: ['record.created', 'record.updated'],
+				options: [
+					{
+						displayName: 'Attribute Name or ID',
+						name: 'attribute',
+						type: 'options',
+						default: '',
+						description:
+							'Only trigger when this attribute is updated. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+						typeOptions: {
+							loadOptionsMethod: 'getTriggerAttributes',
+							loadOptionsDependsOn: ['object'],
+						},
+						displayOptions: {
+							show: {
+								'/event': ['record.updated'],
+							},
+							hide: {
+								'/object': [''],
+							},
+						},
 					},
-				},
-			},
-			{
-				displayName: 'Include Linked Records and Members',
-				name: 'includeLinkedRecordsAndMembers',
-				type: 'boolean',
-				default: false,
-				description:
-					"Whether to add each linked record's record, and the workspace members who are assigned to or created the task. Costs an extra request per linked record, and one for the members.",
-				displayOptions: {
-					show: {
-						event: ['task.created'],
+					{
+						displayName: 'Attribute Name or ID',
+						name: 'listAttribute',
+						type: 'options',
+						default: '',
+						description:
+							'Only trigger when this list attribute is updated. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+						typeOptions: {
+							loadOptionsMethod: 'getTriggerListAttributes',
+							loadOptionsDependsOn: ['list'],
+						},
+						displayOptions: {
+							show: {
+								'/event': ['list-entry.updated'],
+							},
+							hide: {
+								'/list': [''],
+							},
+						},
 					},
-				},
-			},
-			{
-				displayName: 'Include Meeting',
-				name: 'includeMeeting',
-				type: 'boolean',
-				default: false,
-				description:
-					"Whether to add the recording's meeting, with its title, times, participants and linked records. Costs an extra request per recording.",
-				displayOptions: {
-					show: {
-						event: ['call-recording.created'],
+					{
+						displayName: 'Include Linked Records and Members',
+						name: 'includeLinkedRecordsAndMembers',
+						type: 'boolean',
+						default: false,
+						description:
+							"Whether to add each linked record's record, and the workspace members who are assigned to or created the task. Costs an extra request per linked record, and one for the members.",
+						displayOptions: {
+							show: {
+								'/event': ['task.created'],
+							},
+						},
 					},
-				},
+					{
+						displayName: 'Include List Entries',
+						name: 'includeListEntries',
+						type: 'boolean',
+						default: false,
+						description:
+							"Whether to add the record's entries across all lists, with each entry's list and ID but not its values. Costs an extra request per record.",
+						displayOptions: {
+							show: {
+								'/event': ['record.created', 'record.updated'],
+							},
+						},
+					},
+					{
+						displayName: 'Include Meeting',
+						name: 'includeMeeting',
+						type: 'boolean',
+						default: false,
+						description:
+							"Whether to add the recording's meeting, with its title, times, participants and linked records. Costs an extra request per recording.",
+						displayOptions: {
+							show: {
+								'/event': ['call-recording.created'],
+							},
+						},
+					},
+					{
+						displayName: 'Include Parent Record',
+						name: 'includeParentRecord',
+						type: 'boolean',
+						default: true,
+						description:
+							"Whether to add the entry's parent record, with its attribute values, as <code>parent_record</code>. Costs an extra request per entry.",
+						displayOptions: {
+							show: {
+								'/event': ['list-entry.created', 'list-entry.deleted', 'list-entry.updated'],
+							},
+						},
+					},
+				],
 			},
 		],
 	};
@@ -432,7 +456,10 @@ export class AttioTrigger implements INodeType {
 			const events = getTaskEvents(this);
 			if (events.length === 0) return {};
 
-			const expand = this.getNodeParameter('includeLinkedRecordsAndMembers', false) as boolean;
+			const expand = this.getNodeParameter(
+				'options.includeLinkedRecordsAndMembers',
+				false,
+			) as boolean;
 			// Members are fetched once for every task in the delivery
 			const members = expand ? await getWorkspaceMembers(this) : undefined;
 			const tasks = await Promise.all(
@@ -459,7 +486,7 @@ export class AttioTrigger implements INodeType {
 			const events = getCallRecordingEvents(this);
 			if (events.length === 0) return {};
 
-			const includeMeeting = this.getNodeParameter('includeMeeting', false) as boolean;
+			const includeMeeting = this.getNodeParameter('options.includeMeeting', false) as boolean;
 			const callRecordings = await Promise.all(
 				events.map(async (event) => await getCallRecording(this, event, includeMeeting)),
 			);
@@ -470,7 +497,10 @@ export class AttioTrigger implements INodeType {
 			const events = getListEntryEvents(this).filter((event) =>
 				matchesFilter(this, eventType, event.id.list_id, event.id.attribute_id),
 			);
-			const includeParentRecord = this.getNodeParameter('includeParentRecord', true) as boolean;
+			const includeParentRecord = this.getNodeParameter(
+				'options.includeParentRecord',
+				true,
+			) as boolean;
 
 			if (eventType === 'list-entry.deleted') {
 				if (events.length === 0) return {};
@@ -503,7 +533,10 @@ export class AttioTrigger implements INodeType {
 		const recordEvents = [...new Map(events.map((event) => [event.id.record_id, event])).values()];
 		if (recordEvents.length === 0) return {};
 
-		const includeListEntries = this.getNodeParameter('includeListEntries', false) as boolean;
+		const includeListEntries = this.getNodeParameter(
+			'options.includeListEntries',
+			false,
+		) as boolean;
 		const records = await Promise.all(
 			recordEvents.map(async (event) => await getRecord(this, event, includeListEntries)),
 		);

@@ -289,19 +289,28 @@ export const listEntryDescription: INodeProperties[] = [
 		},
 	},
 	...returnAllFields('listEntry'),
+	...queryProperties('listEntry'),
 	{
-		displayName: 'Include Parent Record',
-		name: 'includeParentRecord',
-		type: 'boolean',
-		default: true,
-		description:
-			"Whether to add each entry's parent record, with its attribute values, as <code>parent_record</code>",
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
 		displayOptions: {
 			show: {
 				resource: ['listEntry'],
 				operation: ['getAll'],
 			},
 		},
+		options: [
+			{
+				displayName: 'Include Parent Record',
+				name: 'includeParentRecord',
+				type: 'boolean',
+				default: true,
+				description:
+					"Whether to add each entry's parent record, with its attribute values, as <code>parent_record</code>",
+			},
+		],
 	},
-	...queryProperties('listEntry'),
 ];
