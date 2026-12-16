@@ -333,7 +333,7 @@ export class AttioTrigger implements INodeType {
 						type: 'boolean',
 						default: false,
 						description:
-							"Whether to add each linked record's record, and the workspace members who are assigned to or created the task. Costs an extra request per linked record, and one for the members.",
+							"Whether to add each linked record's record, and the workspace members who are assigned to or created the task",
 						displayOptions: {
 							show: {
 								'/event': ['task.created'],
@@ -346,7 +346,7 @@ export class AttioTrigger implements INodeType {
 						type: 'boolean',
 						default: false,
 						description:
-							"Whether to add the record's entries across all lists, with each entry's list and ID but not its values. Costs an extra request per record.",
+							"Whether to add the record's entries across all lists, with each entry's list and ID but not its values",
 						displayOptions: {
 							show: {
 								'/event': ['record.created', 'record.updated'],
@@ -359,7 +359,7 @@ export class AttioTrigger implements INodeType {
 						type: 'boolean',
 						default: false,
 						description:
-							"Whether to add the recording's meeting, with its title, times, participants and linked records. Costs an extra request per recording.",
+							"Whether to add the recording's meeting, with its title, times, participants and linked records",
 						displayOptions: {
 							show: {
 								'/event': ['call-recording.created'],
@@ -372,7 +372,7 @@ export class AttioTrigger implements INodeType {
 						type: 'boolean',
 						default: true,
 						description:
-							"Whether to add the entry's parent record, with its attribute values, as <code>parent_record</code>. Costs an extra request per entry.",
+							"Whether to add the entry's parent record, with its attribute values, as <code>parent_record</code>",
 						displayOptions: {
 							show: {
 								'/event': ['list-entry.created', 'list-entry.deleted', 'list-entry.updated'],
