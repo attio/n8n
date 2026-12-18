@@ -17,6 +17,11 @@ type AttioContext =
 	| IHookFunctions
 	| IWebhookFunctions;
 
+// The Authentication parameter picks which of the two credentials the node uses
+function credentialType(context: AttioContext): string {
+	return context.getNodeParameter('authentication') === 'oAuth2' ? 'attioOAuth2Api' : 'attioApi';
+}
+
 function isObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -42,7 +47,7 @@ export async function attioRequest<T>(
 	const { method, path, body } = request;
 	const response: unknown = await context.helpers.httpRequestWithAuthentication.call(
 		context,
-		'attioApi',
+		credentialType(context),
 		{
 			method,
 			url: `${attioBaseUrl}${path}`,
@@ -96,7 +101,7 @@ export async function attioGetAllByCursor<T>(
 	do {
 		const response: unknown = await context.helpers.httpRequestWithAuthentication.call(
 			context,
-			'attioApi',
+			credentialType(context),
 			{
 				method: 'GET',
 				url: `${attioBaseUrl}${path}`,
