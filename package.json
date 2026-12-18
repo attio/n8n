@@ -38,7 +38,8 @@
 		"n8nNodesApiVersion": 1,
 		"strict": true,
 		"credentials": [
-			"dist/credentials/AttioApi.credentials.js"
+			"dist/credentials/AttioApi.credentials.js",
+			"dist/credentials/AttioOAuth2Api.credentials.js"
 		],
 		"nodes": [
 			"dist/nodes/Attio/Attio.node.js",

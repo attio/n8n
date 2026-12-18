@@ -76,7 +76,7 @@ A call recording's `video_url` expires an hour after the trigger fires.
 
 ### Scopes
 
-Grant the Attio access token the scopes for what your workflows use:
+Grant the Attio access token, or the Attio app used for OAuth2, the scopes for what your workflows use:
 
 | Used for | Scopes |
 | --- | --- |
@@ -92,9 +92,14 @@ Grant the Attio access token the scopes for what your workflows use:
 
 ## Credentials
 
-The package provides an **Attio API** credential that authenticates with an Attio access token, sent as a bearer token.
+The package provides two credentials. Choose one with **Authentication** on each Attio and Attio Trigger node:
 
-### Create an Attio access token
+- **Attio API** (Access Token, the default) authenticates with an Attio access token, sent as a bearer token.
+- **Attio OAuth2 API** (OAuth2) connects through an Attio app with OAuth enabled, and signs in to Attio from n8n.
+
+### Access token
+
+#### Create an Attio access token
 
 1. In Attio, open **Workspace settings > Developers**.
 2. Create a new integration and give it a name, for example `n8n`.
@@ -103,11 +108,18 @@ The package provides an **Attio API** credential that authenticates with an Atti
 
 Refer to the [Attio authentication guide](https://docs.attio.com/rest-api/guides/authentication) for more detail.
 
-### Add the credential in n8n
+#### Add the credential in n8n
 
 1. In n8n, go to **Credentials > Add credential** and select **Attio API**.
 2. Paste the access token into **Access Token**.
 3. Save. n8n checks the token against Attio's `/v2/self` endpoint and reports whether it is valid.
+
+### OAuth2
+
+1. In n8n, go to **Credentials > Add credential**, select **Attio OAuth2 API** and copy the **OAuth Redirect URL**.
+2. In the [Attio developer dashboard](https://build.attio.com), create an app and enable OAuth. Add the redirect URL from n8n as a redirect URI, and grant the app the [scopes](#scopes) your workflows need as workspace scopes. The Attio Trigger's webhooks need a workspace token.
+3. Copy the app's client ID and client secret into the n8n credential, then connect and approve access in Attio.
+4. On each Attio and Attio Trigger node, set **Authentication** to **OAuth2** and select the credential.
 
 ## Example workflow
 
